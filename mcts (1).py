@@ -1,18 +1,3 @@
-"""
-Black Hole MCTS Engine  —  v2.1
-================================
-A Monte Carlo Tree Search AI for the Black Hole combinatorial game
-played on a 21-cell triangular lattice.
-
-Game Rules:
-  - 2 players each place tiles numbered 1-10 (20 total tiles)
-  - One cell remains empty  —  the Black Hole
-  - Player whose tiles sum LESS adjacent to the Black Hole wins
-  - Tiebreaker: Ring-2 sum, then global total sum (lexicographic)
-
-Authors: KGTS Research Intras · Group 6
-  Sumit Kundu · Sai Amrit · Laxmi Maurya · Prathmesh Ipper · Deep Mitra
-"""
 
 import math
 import random
@@ -127,27 +112,14 @@ def perfmove(board: list[int],
 # ---------------------------------------------------------------------------
 
 def getringscore(board: list[int], ring_cells: list[int]) -> tuple[int, int]:
-    """
-    Sum P1 and P2 tile values separately for a given ring of cells.
-    P1 tiles are stored positive; P2 tiles are stored negative.
-    Returns (p1_sum, p2_sum).
-    """
+   
     p1_sum = sum(v      for i in ring_cells if (v := board[i]) > 0)
     p2_sum = sum(abs(v) for i in ring_cells if board[i] < 0)
     return p1_sum, p2_sum
 
 
 def getwinner(board: list[int]) -> int:
-    """
-    Determine winner using lexicographic priority vector V = [S1, S2, Stotal].
-
-    1. Find the Black Hole (the single empty cell).
-    2. Score Ring-1  =  immediate neighbours of the Black Hole.
-    3. If tied, score Ring-2  =  neighbours-of-neighbours (excluding Ring-1 & BH).
-    4. If still tied, score all tiles globally.
-
-    Lower sum wins.  Returns P1 (1) or P2 (2), or 0 for a true draw.
-    """
+   
     # Step 1  —  locate the Black Hole
     bh = next((i for i in range(NCELLS) if board[i] == EMPTY), None)
     if bh is None:
